@@ -170,6 +170,10 @@
             margin: 0 10px;
             font-weight: bold;
         }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -181,7 +185,7 @@
             <a href="programs.html">البرامج المجانية</a>
             <a href="windows.html" class="active">أنظمة الويندوز</a>
             <a href="paid-programs.html">البرامج المدفوعة</a>
-               <a href="games.html" class="active">قسم الألعاب</a>
+            <a href="games.html">قسم الألعاب</a>
             <a href="ads.html">عروض المحل</a>
             <a href="about.html">عن الموقع والاتصال</a>
         </nav>
@@ -190,7 +194,7 @@
     <main>
         <h1 class="page-title">🪟 مكتبة أنظمة الويندوز الرسمية</h1>
         <p class="page-subtitle">تحميل أحدث نسخ الويندوز الأصلية من المصادر المعتمدة مباشرة.</p>
-        
+
         <div class="programs-grid" id="windowsContainer">
             <!-- سيتم جلب الروابط تلقائياً من windows_data.json -->
         </div>
@@ -199,46 +203,63 @@
     <footer>
         &copy; 2026 جميع الحقوق محفوظة | (Aparze Net) ابرزى نت
         <br><br>
-        <a href="about.html">عن الموقع والاتصال</a> | 
+        <a href="about.html">عن الموقع والاتصال</a> |
         <a href="terms.html">التعليمات والشروط</a>
     </footer>
 
     <script>
         fetch('windows_data.json')
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
             .then(data => {
                 const container = document.getElementById('windowsContainer');
+                const items = Array.isArray(data) ? data : (data.windows || []);
                 container.innerHTML = '';
-                data.forEach(item => {
+
+                if (items.length === 0) {
+                    container.innerHTML = '<p style="text-align:center;color:#aaa;grid-column:1/-1;">لا توجد نسخ ويندوز متاحة حالياً.</p>';
+                    return;
+                }
+
+                items.forEach(item => {
                     const card = document.createElement('div');
                     card.className = 'program-card';
+                    const downloadLink = item.downloader ? item.downloader : '#';
                     card.innerHTML = `
-                        ${item.image ? `<img src="${item.image}" alt="${item.title}" class="program-image">` : ''}
+                        ${item.image ? `<img src="${item.image}" alt="${item.title || ''}" class="program-image">` : ''}
                         <div class="program-content">
-                            <h3 class="program-title">${item.title}</h3>
-                            <p class="program-desc">${item.description}</p>
-                            <a href="${item.downloader}" target="_blank" class="download-btn">تحميل النسخة 📥</a>
+                            <h3 class="program-title">${item.title || ''}</h3>
+                            <p class="program-desc">${item.description || ''}</p>
+                            <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="download-btn">تحميل النسخة 📥</a>
                         </div>
                     `;
                     container.appendChild(card);
                 });
             })
-            .catch(error => console.error('خطأ في تحميل بيانات الويندوز:', error));
-<!-- إعلان النقر (Popunder) من Adsterra -->
-<script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+            .catch(error => {
+                console.error('خطأ في تحميل بيانات الويندوز:', error);
+                document.getElementById('windowsContainer').innerHTML =
+                    '<p style="text-align:center;color:#aaa;grid-column:1/-1;">⚠️ تعذر تحميل بيانات الويندوز حالياً.</p>';
+            });
+    </script>
 
-<!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
-<div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
-  <script>
-    atOptions = {
-      'key' : '47fa5b31368182c571ceff9f4c425eb1',
-      'format' : 'iframe',
-      'height' : 250,
-      'width' : 300,
-      'params' : {}
-    };
-  </script>
-  <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
-</div>
+    <!-- إعلان النقر (Popunder) من Adsterra -->
+    <script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+
+    <!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
+    <div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
+      <script>
+        atOptions = {
+          'key' : '47fa5b31368182c571ceff9f4c425eb1',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
+    </div>
 </body>
 </html>
