@@ -223,7 +223,7 @@
             <a href="programs.html">قسم البرامج</a>
             <a href="windows.html">أنظمة الويندوز</a>
             <a href="paid-programs.html">البرامج المدفوعة</a>
-            <a href="games.html" class="active">قسم الألعاب</a>
+            <a href="games.html">قسم الألعاب</a>
             <a href="ads.html" class="active">عروض ابرزى نت</a>
             <a href="about.html">عن الموقع والاتصال</a>
         </nav>
@@ -242,18 +242,27 @@
     <footer>
         &copy; 2026 جميع الحقوق محفوظة | (Aparze Net) ابرزى نت
         <br><br>
-        <a href="about.html">عن الموقع والاتصال</a> | 
+        <a href="about.html">عن الموقع والاتصال</a> |
         <a href="terms.html">التعليمات والشروط</a>
     </footer>
 
     <script>
         fetch('ads.json')
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
             .then(data => {
                 const container = document.getElementById('adsContainer');
+                const ads = Array.isArray(data) ? data : (data.ads || []);
                 container.innerHTML = '';
 
-                data.forEach(ad => {
+                if (ads.length === 0) {
+                    container.innerHTML = '<p style="text-align:center;color:#aaa;">لا توجد عروض منشورة حالياً.</p>';
+                    return;
+                }
+
+                ads.forEach(ad => {
                     const card = document.createElement('div');
                     card.className = 'ad-card';
 
@@ -272,13 +281,15 @@
                         buttonsHTML += '<a href="' + whatsappUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">📲 تواصل عبر الواتساب</a>';
                     }
 
-                    let imageHTML = ad.image ? '<img src="' + ad.image + '" alt="' + ad.title + '" class="ad-image" onerror="this.style.display=\'none\'">' : '';
+                    const safeTitle = ad.title || '';
+                    const safeDesc = ad.description || '';
+                    let imageHTML = ad.image ? '<img src="' + ad.image + '" alt="' + safeTitle + '" class="ad-image" onerror="this.style.display=\'none\'">' : '';
                     let buttonsGroupHTML = buttonsHTML ? '<div class="buttons-group">' + buttonsHTML + '</div>' : '';
 
-                    card.innerHTML = imageHTML + 
+                    card.innerHTML = imageHTML +
                         '<div class="ad-content">' +
-                            '<h2 class="ad-title">' + ad.title + '</h2>' +
-                            '<p class="ad-desc">' + ad.description + '</p>' +
+                            '<h2 class="ad-title">' + safeTitle + '</h2>' +
+                            '<p class="ad-desc">' + safeDesc + '</p>' +
                             buttonsGroupHTML +
                         '</div>';
 
@@ -287,24 +298,26 @@
             })
             .catch(error => {
                 console.error('خطأ في جلب البيانات:', error);
+                document.getElementById('adsContainer').innerHTML =
+                    '<p style="text-align:center;color:#aaa;">⚠️ تعذر تحميل العروض حالياً.</p>';
             });
-         </script>
-    
-<!-- إعلان النقر (Popunder) من Adsterra -->
-<script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+    </script>
 
-<!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
-<div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
-  <script>
-    atOptions = {
-      'key' : '47fa5b31368182c571ceff9f4c425eb1',
-      'format' : 'iframe',
-      'height' : 250,
-      'width' : 300,
-      'params' : {}
-    };
-  </script>
-  <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
-</div>
+    <!-- إعلان النقر (Popunder) من Adsterra -->
+    <script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+
+    <!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
+    <div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
+      <script>
+        atOptions = {
+          'key' : '47fa5b31368182c571ceff9f4c425eb1',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
+    </div>
 </body>
 </html>
