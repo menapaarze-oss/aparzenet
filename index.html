@@ -314,25 +314,27 @@
     </header>
 
     <main>
-   <!-- رسالة الترحيب الرئيسية للموقع -->
+        <!-- رسالة الترحيب الرئيسية للموقع -->
         <div class="content-card card-gold" style="text-align: center; padding: 25px; margin-bottom: 25px;">
             <h1 style="color: var(--accent-color); font-size: 1.8rem; margin-bottom: 10px;">⚡ أهلاً بك في سيبر ابرزى نت ⚡</h1>
             <p style="color: var(--text-color); font-size: 1.1rem; line-height: 1.6; margin: 0;">
                 بوابتك الشاملة لتحميل أقوى برامج الصيانة والألعاب، والاستمتاع بالأدوات والمسابقات الترفيهية اليومية.
             </p>
-        </div>     
-    <!-- قسم الفيديو الإعلاني للسيبر في أول الصفحة -->
+        </div>
+
+        <!-- قسم الفيديو الإعلاني للسيبر في أول الصفحة -->
         <div class="content-card" style="text-align: center;">
             <h2 style="color: var(--accent-color); margin-bottom: 15px; font-size: 1.4rem;">🎥 جولة داخل سيبر ابرزى نت</h2>
             <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; background-color: #000; border-radius: 10px; overflow: hidden; border: 2px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-                <iframe src="https://www.youtube.com/embed/4dw7CH9PwjU" 
-                        title="إعلان سيبر ابرزى نت" 
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                <iframe src="https://www.youtube.com/embed/4dw7CH9PwjU"
+                        title="إعلان سيبر ابرزى نت"
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                 </iframe>
             </div>
-        </div>    
+        </div>
+
         <!-- 1. حساب العمر -->
         <div class="content-card">
             <h2>🎂 حساب العمر الدقيق</h2>
@@ -391,7 +393,7 @@
         <div class="content-card" style="text-align: center;">
             <h2 style="color: #ffcc00;">🎟️ كارت حظ ابرزى نت اليومي</h2>
             <p style="color: #aaa; margin-bottom: 15px; font-size: 0.95rem;">خربش الكارت بالماوس أو إصبعك كاملاً واكتشف هديتك اليومية في السايبر!</p>
-            
+
             <div class="scratch-container">
                 <div class="scratch-prize" id="scratchPrizeContent"></div>
                 <canvas id="scratchCanvas" class="scratch-canvas" width="320" height="180"></canvas>
@@ -467,13 +469,13 @@
         </div>
     </main>
 
-   <!-- الفوتر السفلي المحدث مع عداد الزوار -->
+    <!-- الفوتر السفلي المحدث مع عداد الزوار -->
     <footer>
-        &copy; 2026 جميع الحقوق محفوظة | (Aparze Net) ابرزى نت 
+        &copy; 2026 جميع الحقوق محفوظة | (Aparze Net) ابرزى نت
         <br><br>
-        <a href="about.html">عن الموقع والاتصال</a> | 
+        <a href="about.html">عن الموقع والاتصال</a> |
         <a href="terms.html">التعليمات والشروط</a>
-        
+
         <!-- عداد الزوار المرئي (hitwebcounter) -->
         <div style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #333;">
             <p style="font-size: 0.85rem; color: #aaa; margin-bottom: 5px;">👁️ عدد زوار الموقع:</p>
@@ -491,11 +493,11 @@
             const monthIds = ['month1', 'p1_month', 'p2_month'];
             dayIds.forEach(id => {
                 const select = document.getElementById(id);
-                for(let i = 1; i <= 31; i++) select.innerHTML += `<option value="${i}">${i}</option>`;
+                for (let i = 1; i <= 31; i++) select.innerHTML += `<option value="${i}">${i}</option>`;
             });
             monthIds.forEach(id => {
                 const select = document.getElementById(id);
-                for(let i = 1; i <= 12; i++) select.innerHTML += `<option value="${i}">${i}</option>`;
+                for (let i = 1; i <= 12; i++) select.innerHTML += `<option value="${i}">${i}</option>`;
             });
         }
         initDropdowns();
@@ -504,10 +506,10 @@
             const d = parseInt(document.getElementById('day1').value);
             const m = parseInt(document.getElementById('month1').value) - 1;
             const y = parseInt(document.getElementById('year1').value);
-            if(!y || y < 1900 || y > 2099) { alert('يرجى كتابة سنة صحيحة!'); return; }
+            if (!y || y < 1900 || y > 2099) { alert('يرجى كتابة سنة صحيحة!'); return; }
             const birth = new Date(y, m, d);
             const today = new Date();
-            if(birth > today) { alert('تاريخ الميلاد في المستقبل!'); return; }
+            if (birth > today) { alert('تاريخ الميلاد في المستقبل!'); return; }
             let yrs = today.getFullYear() - birth.getFullYear();
             let mths = today.getMonth() - birth.getMonth();
             let days = today.getDate() - birth.getDate();
@@ -517,16 +519,18 @@
             document.getElementById('ageText1').innerText = `${yrs} سنة و ${mths} شهر و ${days} يوم`;
             document.getElementById('totalDays1').innerText = totalDays.toLocaleString('ar-EG');
             document.getElementById('result1').style.display = 'block';
-            if(today.getMonth() === m && today.getDate() === d) {
+            if (today.getMonth() === m && today.getDate() === d) {
                 document.getElementById('bdayBanner').style.display = 'block';
                 if (typeof confetti === 'function') confetti({ particleCount: 180, spread: 100, origin: { y: 0.5 } });
-            } else { document.getElementById('bdayBanner').style.display = 'none'; }
+            } else {
+                document.getElementById('bdayBanner').style.display = 'none';
+            }
         }
 
         function calcAgeDiff() {
             const d1 = parseInt(document.getElementById('p1_day').value), m1 = parseInt(document.getElementById('p1_month').value) - 1, y1 = parseInt(document.getElementById('p1_year').value);
             const d2 = parseInt(document.getElementById('p2_day').value), m2 = parseInt(document.getElementById('p2_month').value) - 1, y2 = parseInt(document.getElementById('p2_year').value);
-            if(!y1 || !y2) { alert('اختر السنة للشخصين!'); return; }
+            if (!y1 || !y2) { alert('اختر السنة للشخصين!'); return; }
             const date1 = new Date(y1, m1, d1), date2 = new Date(y2, m2, d2);
             let older = date1 < date2 ? date1 : date2, younger = date1 < date2 ? date2 : date1;
             let yrs = younger.getFullYear() - older.getFullYear(), mths = younger.getMonth() - older.getMonth(), days = younger.getDate() - older.getDate();
@@ -601,7 +605,7 @@
                 document.getElementById("gameStatus").innerText = "دور الكمبيوتر...";
                 setTimeout(() => {
                     let empty = boardState.map((v, i) => v === "" ? i : null).filter(v => v !== null);
-                    if(empty.length > 0) makeMove(empty[Math.floor(Math.random() * empty.length)]);
+                    if (empty.length > 0) makeMove(empty[Math.floor(Math.random() * empty.length)]);
                 }, 400);
             } else { document.getElementById("gameStatus").innerText = `دور اللاعب (${currentPlayer})`; }
         }
@@ -630,160 +634,193 @@
             document.getElementById("flipCount").innerText = moves;
             document.getElementById("timer").innerText = timer;
             document.getElementById("winMessage").innerText = "";
-            cardsArray.forEach((emoji, index) => {
+            cardsArray.forEach((emoji) => {
                 const card = document.createElement("div");
                 card.style.cssText = "background: #2a2a2a; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; user-select: none;";
                 card.innerText = "❓";
                 card.onclick = () => {
                     if (flippedCards.length === 2 || card.classList.contains("matched") || flippedCards.includes(card)) return;
                     if (!gameStarted) { gameStarted = true; timerInterval = setInterval(() => { timer++; document.getElementById("timer").innerText = timer; }, 1000); }
-                    card.innerText = emoji; card.style.background = "#e6b800"; card.style.color = "#000";
-                    flippedCards.push({card, emoji});
+                    card.innerText = emoji;
+                    card.style.background = "#e6b800";
+                    card.style.color = "#000";
+                    flippedCards.push(card);
+                    moves++;
+                    document.getElementById("flipCount").innerText = moves;
+
                     if (flippedCards.length === 2) {
-                        moves++; document.getElementById("flipCount").innerText = moves;
-                        if (flippedCards[0].emoji === flippedCards[1].emoji) {
-                            flippedCards.forEach(f => { f.card.classList.add("matched"); f.card.style.background = "#00b894"; });
-                            matchedPairs++; flippedCards = [];
-                            if (matchedPairs === emojis.length) { clearInterval(timerInterval); document.getElementById("winMessage").innerText = `🎉 مبروك! كسبت في ${moves} محاولة و ${timer} ثانية!`; }
+                        const [c1, c2] = flippedCards;
+                        if (c1.dataset.emoji === c2.dataset.emoji) {
+                            c1.classList.add("matched");
+                            c2.classList.add("matched");
+                            c1.style.background = "#198754";
+                            c2.style.background = "#198754";
+                            c1.style.color = "#fff";
+                            c2.style.color = "#fff";
+                            matchedPairs++;
+                            flippedCards = [];
+                            if (matchedPairs === emojis.length) {
+                                clearInterval(timerInterval);
+                                document.getElementById("winMessage").innerText = `🎉 مبروك! أنهيت اللعبة في ${timer} ثانية و ${moves} حركة`;
+                            }
                         } else {
                             setTimeout(() => {
-                                flippedCards.forEach(f => { f.card.innerText = "❓"; f.card.style.background = "#2a2a2a"; f.card.style.color = "#fff"; });
+                                c1.innerText = "❓";
+                                c2.innerText = "❓";
+                                c1.style.background = "#2a2a2a";
+                                c2.style.background = "#2a2a2a";
+                                c1.style.color = "#fff";
+                                c2.style.color = "#fff";
                                 flippedCards = [];
-                            }, 700);
+                            }, 650);
                         }
                     }
                 };
+                card.dataset.emoji = emoji;
                 board.appendChild(card);
             });
         }
-        document.addEventListener("DOMContentLoaded", startMemoryGame);
+        startMemoryGame();
 
-        /* --- لعبة Connect 4 الجديدة --- */
-        let c4Rows = 6, c4Cols = 7, c4Grid = [], c4CurrentPlayer = 1, c4Active = true;
+        /* --- لعبة Connect 4 --- */
+        let c4Board = [], c4Turn = 'R', c4Over = false;
         function initC4() {
-            const board = document.getElementById("c4Board");
-            board.innerHTML = "";
-            c4Grid = Array(c4Rows).fill(0).map(() => Array(c4Cols).fill(0));
-            c4CurrentPlayer = 1; c4Active = true;
-            document.getElementById("c4Turn").innerText = "الأحمر 🔴";
-            document.getElementById("c4Status").innerText = "";
-            for (let r = 0; r < c4Rows; r++) {
-                for (let c = 0; c < c4Cols; c++) {
-                    const cell = document.createElement("div");
-                    cell.style.cssText = "background: #1e293b; border-radius: 50%; width: 32px; height: 32px; margin: auto; cursor: pointer; transition: 0.2s;";
-                    cell.dataset.col = c;
-                    cell.onclick = () => dropC4(c);
-                    board.appendChild(cell);
+            c4Board = Array.from({ length: 6 }, () => Array(7).fill(''));
+            c4Turn = 'R';
+            c4Over = false;
+            document.getElementById('c4Turn').innerText = 'الأحمر 🔴';
+            document.getElementById('c4Turn').style.color = '#ff3333';
+            document.getElementById('c4Status').innerText = '';
+            renderC4();
+        }
+        function renderC4() {
+            const container = document.getElementById('c4Board');
+            container.innerHTML = '';
+            for (let r = 0; r < 6; r++) {
+                for (let c = 0; c < 7; c++) {
+                    const cell = document.createElement('div');
+                    cell.style.cssText = 'background:#1e293b;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+                    if (c4Board[r][c] === 'R') cell.style.background = '#ff3333';
+                    if (c4Board[r][c] === 'Y') cell.style.background = '#ffcc00';
+                    cell.onclick = () => dropDisc(c);
+                    container.appendChild(cell);
                 }
             }
         }
-        function dropC4(col) {
-            if (!c4Active) return;
-            for (let r = c4Rows - 1; r >= 0; r--) {
-                if (c4Grid[r][col] === 0) {
-                    c4Grid[r][col] = c4CurrentPlayer;
-                    updateC4Board();
+        function dropDisc(col) {
+            if (c4Over) return;
+            for (let r = 5; r >= 0; r--) {
+                if (!c4Board[r][col]) {
+                    c4Board[r][col] = c4Turn;
+                    renderC4();
                     if (checkC4Win(r, col)) {
-                        document.getElementById("c4Status").innerText = `🎉 اللاعب (${c4CurrentPlayer === 1 ? 'الأحمر 🔴' : 'الأصفر 🟡'}) كسب!`;
-                        c4Active = false; return;
+                        c4Over = true;
+                        document.getElementById('c4Status').innerText = c4Turn === 'R' ? '🎉 اللاعب الأحمر 🔴 كسب!' : '🎉 اللاعب الأصفر 🟡 كسب!';
+                        return;
                     }
-                    c4CurrentPlayer = c4CurrentPlayer === 1 ? 2 : 1;
-                    document.getElementById("c4Turn").innerText = c4CurrentPlayer === 1 ? "الأحمر 🔴" : "الأصفر 🟡";
+                    if (c4Board.every(row => row.every(cell => cell !== ''))) {
+                        c4Over = true;
+                        document.getElementById('c4Status').innerText = 'تعادل! 🤝';
+                        return;
+                    }
+                    c4Turn = c4Turn === 'R' ? 'Y' : 'R';
+                    document.getElementById('c4Turn').innerText = c4Turn === 'R' ? 'الأحمر 🔴' : 'الأصفر 🟡';
+                    document.getElementById('c4Turn').style.color = c4Turn === 'R' ? '#ff3333' : '#ffcc00';
                     return;
                 }
             }
         }
-        function updateC4Board() {
-            const cells = document.getElementById("c4Board").children;
-            let idx = 0;
-            for (let r = 0; r < c4Rows; r++) {
-                for (let c = 0; c < c4Cols; c++) {
-                    cells[idx].style.background = c4Grid[r][c] === 1 ? "#ef4444" : (c4Grid[r][c] === 2 ? "#eab308" : "#1e293b");
-                    idx++;
-                }
-            }
-        }
         function checkC4Win(r, c) {
-            function count(dr, dc) {
-                let cnt = 0, currR = r + dr, currC = c + dc;
-                while (currR >= 0 && currR < c4Rows && currC >= 0 && currC < c4Cols && c4Grid[currR][currC] === c4CurrentPlayer) {
-                    cnt++; currR += dr; currC += dc;
+            const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+            for (const [dr, dc] of dirs) {
+                let count = 1;
+                for (const sign of [1, -1]) {
+                    let nr = r + dr * sign, nc = c + dc * sign;
+                    while (nr >= 0 && nr < 6 && nc >= 0 && nc < 7 && c4Board[nr][nc] === c4Turn) {
+                        count++;
+                        nr += dr * sign;
+                        nc += dc * sign;
+                    }
                 }
-                return cnt;
+                if (count >= 4) return true;
             }
-            return (count(0,1) + count(0,-1) >= 3) || (count(1,0) + count(-1,0) >= 3) || (count(1,1) + count(-1,-1) >= 3) || (count(1,-1) + count(-1,1) >= 3);
+            return false;
         }
         initC4();
 
-        /* --- لعبة ترتيب الأرقام (Slide Puzzle) الجديدة --- */
-        let puzArr = [], puzMoves = 0;
+        /* --- لعبة ترتيب الأرقام (15 Puzzle) --- */
+        let puzTiles = [], puzMoves = 0, puzSolved = false;
         function initPuzzle() {
-            puzArr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, ""];
             puzMoves = 0;
-            document.getElementById("puzMoves").innerText = puzMoves;
-            document.getElementById("puzStatus").innerText = "";
-            // خلط الأرقام عشوائياً بشكل صحيح للحل
-            for (let i = 0; i < 100; i++) {
-                let emptyIdx = puzArr.indexOf("");
-                let validMoves = [];
-                let r = Math.floor(emptyIdx / 4), c = emptyIdx % 4;
-                if (r > 0) validMoves.push(emptyIdx - 4);
-                if (r < 3) validMoves.push(emptyIdx + 4);
-                if (c > 0) validMoves.push(emptyIdx - 1);
-                if (c < 3) validMoves.push(emptyIdx + 1);
-                let moveIdx = validMoves[Math.floor(Math.random() * validMoves.length)];
-                puzArr[emptyIdx] = puzArr[moveIdx];
-                puzArr[moveIdx] = "";
-            }
+            puzSolved = false;
+            document.getElementById('puzMoves').innerText = '0';
+            document.getElementById('puzStatus').innerText = '';
+            do {
+                puzTiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0].sort(() => Math.random() - 0.5);
+            } while (!isSolvable(puzTiles) || isSolved(puzTiles));
             renderPuzzle();
         }
+        function isSolvable(arr) {
+            let inv = 0;
+            for (let i = 0; i < 15; i++) {
+                for (let j = i + 1; j < 16; j++) {
+                    if (arr[i] && arr[j] && arr[i] > arr[j]) inv++;
+                }
+            }
+            const emptyRowFromBottom = 4 - Math.floor(arr.indexOf(0) / 4);
+            return (emptyRowFromBottom % 2 === 1) ? (inv % 2 === 0) : (inv % 2 === 1);
+        }
+        function isSolved(arr) {
+            for (let i = 0; i < 15; i++) if (arr[i] !== i + 1) return false;
+            return arr[15] === 0;
+        }
         function renderPuzzle() {
-            const board = document.getElementById("puzBoard");
-            board.innerHTML = "";
-            puzArr.forEach((val, idx) => {
-                const tile = document.createElement("div");
-                tile.style.cssText = `background: ${val === "" ? "#1e293b" : "#3b82f6"}; color: #fff; font-size: 18px; font-weight: bold; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;`;
-                tile.innerText = val;
-                tile.onclick = () => movePuzzle(idx);
-                board.appendChild(tile);
+            const board = document.getElementById('puzBoard');
+            board.innerHTML = '';
+            puzTiles.forEach((val, idx) => {
+                const btn = document.createElement('button');
+                btn.style.cssText = val === 0
+                    ? 'background:transparent;border:none;cursor:default;'
+                    : 'background:#2a2a2a;color:#ffcc00;border:1px solid #444;border-radius:6px;font-size:1.1rem;font-weight:bold;cursor:pointer;';
+                btn.innerText = val === 0 ? '' : val;
+                btn.onclick = () => moveTile(idx);
+                board.appendChild(btn);
             });
         }
-        function movePuzzle(idx) {
-            let emptyIdx = puzArr.indexOf("");
-            let r1 = Math.floor(idx / 4), c1 = idx % 4;
-            let r2 = Math.floor(emptyIdx / 4), c2 = emptyIdx % 4;
+        function moveTile(idx) {
+            if (puzSolved) return;
+            const emptyIdx = puzTiles.indexOf(0);
+            const r1 = Math.floor(idx / 4), c1 = idx % 4;
+            const r2 = Math.floor(emptyIdx / 4), c2 = emptyIdx % 4;
             if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
-                puzArr[emptyIdx] = puzArr[idx];
-                puzArr[idx] = "";
+                [puzTiles[idx], puzTiles[emptyIdx]] = [puzTiles[emptyIdx], puzTiles[idx]];
                 puzMoves++;
-                document.getElementById("puzMoves").innerText = puzMoves;
+                document.getElementById('puzMoves').innerText = puzMoves;
                 renderPuzzle();
-                checkPuzzleWin();
-            }
-        }
-        function checkPuzzleWin() {
-            let winning = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, ""];
-            if (puzArr.every((val, i) => val === winning[i])) {
-                document.getElementById("puzStatus").innerText = `🎉 بطل! رتبت الأرقام في ${puzMoves} حركة!`;
-                if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 80 });
+                if (isSolved(puzTiles)) {
+                    puzSolved = true;
+                    document.getElementById('puzStatus').innerText = `🎉 ممتاز! رتبت الأرقام في ${puzMoves} حركة`;
+                }
             }
         }
         initPuzzle();
-<!-- إعلان النقر (Popunder) من Adsterra -->
-<script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+    </script>
 
-<!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
-<div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
-  <script>
-    atOptions = {
-      'key' : '47fa5b31368182c571ceff9f4c425eb1',
-      'format' : 'iframe',
-      'height' : 250,
-      'width' : 300,
-      'params' : {}
-    };
-  </script>
-  <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
-</div>
+    <!-- إعلان النقر (Popunder) من Adsterra -->
+    <script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+
+    <!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
+    <div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
+      <script>
+        atOptions = {
+          'key' : '47fa5b31368182c571ceff9f4c425eb1',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
+    </div>
 </body>
 </html>
