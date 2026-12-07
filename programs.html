@@ -233,7 +233,7 @@
             <a href="programs.html" class="active">البرامج المجانية</a>
             <a href="windows.html">أنظمة الويندوز</a>
             <a href="paid-programs.html">البرامج المدفوعة</a>
-            <a href="games.html" class="active">قسم الألعاب</a>
+            <a href="games.html">قسم الألعاب</a>
             <a href="ads.html">عروض المحل</a>
             <a href="about.html">عن الموقع والاتصال</a>
         </nav>
@@ -242,14 +242,14 @@
     <main>
         <h1 class="page-title">📦 مكتبة البرامج والأدوات المجانية</h1>
         <p class="page-subtitle">تحميل مباشر لأحدث البرامج والأدوات الخدمية من ابرزى نت بسرعة فائقة.</p>
-        
+
         <!-- مربع البحث -->
         <div class="search-container">
             <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث باسم البرنامج أو الوصف (عربي / English)...">
         </div>
 
         <div class="programs-grid" id="programsContainer">
-            <!-- سيتم جلب البرامج وتعبئتها تلقائياً من ملف data.json[cite: 5] -->
+            <!-- سيتم جلب البرامج وتعبئتها تلقائياً من ملف data.json -->
         </div>
 
         <div id="noResults" class="no-results">
@@ -260,7 +260,7 @@
     <footer>
         &copy; 2026 جميع الحقوق محفوظة | (Aparze Net) ابرزى نت
         <br><br>
-        <a href="about.html">عن الموقع والاتصال</a> | 
+        <a href="about.html">عن الموقع والاتصال</a> |
         <a href="terms.html">التعليمات والشروط</a>
     </footer>
 
@@ -273,7 +273,7 @@
             const noResults = document.getElementById('noResults');
             container.innerHTML = '';
 
-            if (programs.length === 0) {
+            if (!Array.isArray(programs) || programs.length === 0) {
                 noResults.style.display = 'block';
                 return;
             } else {
@@ -287,11 +287,11 @@
                 const downloadLink = prog.downloader ? prog.downloader : '#';
 
                 card.innerHTML = `
-                    ${prog.image ? `<img src="${prog.image}" alt="${prog.title}" class="program-image">` : ''}
+                    ${prog.image ? `<img src="${prog.image}" alt="${prog.title || ''}" class="program-image">` : ''}
                     <div class="program-content">
-                        <h3 class="program-title">${prog.title}</h3>
-                        <p class="program-desc">${prog.description}</p>
-                        <a href="${downloadLink}" target="_blank" class="download-btn">تحميل عبر MediaFire 📥</a>
+                        <h3 class="program-title">${prog.title || ''}</h3>
+                        <p class="program-desc">${prog.description || ''}</p>
+                        <a href="${downloadLink}" target="_blank" rel="noopener noreferrer" class="download-btn">تحميل عبر MediaFire 📥</a>
                     </div>
                 `;
 
@@ -299,15 +299,20 @@
             });
         }
 
-        // قراءة البرامج من ملف data.json[cite: 5]
+        // قراءة البرامج من ملف data.json
         fetch('data.json')
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
             .then(data => {
-                allPrograms = data;
+                allPrograms = Array.isArray(data) ? data : (data.programs || []);
                 renderPrograms(allPrograms);
             })
             .catch(error => {
                 console.error('خطأ في تحميل بيانات البرامج:', error);
+                document.getElementById('noResults').innerText = '⚠️ تعذر تحميل بيانات البرامج حالياً.';
+                document.getElementById('noResults').style.display = 'block';
             });
 
         // البرمجة الخاصة بالبحث المباشر عند الكتابة
@@ -323,21 +328,23 @@
 
             renderPrograms(filteredPrograms);
         });
-<!-- إعلان النقر (Popunder) من Adsterra -->
-<script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+    </script>
 
-<!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
-<div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
-  <script>
-    atOptions = {
-      'key' : '47fa5b31368182c571ceff9f4c425eb1',
-      'format' : 'iframe',
-      'height' : 250,
-      'width' : 300,
-      'params' : {}
-    };
-  </script>
-  <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
-</div>
+    <!-- إعلان النقر (Popunder) من Adsterra -->
+    <script data-cfasync="false" src="https://abscloud.org/1/eb1c2437b4821e7cb65557b721e6f141"></script>
+
+    <!-- إعلان البانر الثابت على الشمال (Banner 300x250) من Adsterra -->
+    <div style="position: fixed; bottom: 10px; left: 10px; z-index: 9999;">
+      <script>
+        atOptions = {
+          'key' : '47fa5b31368182c571ceff9f4c425eb1',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script src="https://bauval.org/22/47fa5b31368182c571ceff9f4c425eb1"></script>
+    </div>
 </body>
 </html>
